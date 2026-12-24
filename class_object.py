@@ -1,23 +1,19 @@
 class Student:
-    def __init__(self, name, roll_no, marks):
+    def __init__(self, name, marks):
         self.name = name
-        self.roll_no = roll_no
         self.marks = marks
 
-    def introduce(self):
-        print(f"I am {self.name}, roll number {self.roll_no}")
-
-    def has_passed(self):
+    def show_result(self):
         if self.marks >= 40:
-            print(f"{self.name} has passed")
+            print(self.name, "has passed")
         else:
-            print(f"{self.name} has not passed")
+            print(self.name, "has not passed")
 
 
-s1 = Student("Asha", 1, 75)
-s2 = Student("Ravi", 2, 32)
+n = int(input("How many students? "))
 
-s1.introduce()
-s1.has_passed()
-s2.introduce()
-s2.has_passed()
+for i in range(n):
+    name = input("Enter name: ")
+    marks = int(input("Enter marks: "))
+    s = Student(name, marks)
+    s.show_result()
