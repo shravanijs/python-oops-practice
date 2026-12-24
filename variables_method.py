@@ -1,31 +1,19 @@
 class Student:
-    college = "Mumbai University"
-
     def __init__(self, name, marks):
         self.name = name
         self.marks = marks
 
-    def show(self):
-        print(f"{self.name}, {self.college}, {self.marks} marks")
-
-    @classmethod
-    def change_college(cls, new_name):
-        cls.college = new_name
-
-    @staticmethod
-    def is_valid_marks(marks):
-        return 0 <= marks <= 100
+    def show_result(self):
+        if self.marks >= 40:
+            print(self.name, "has passed")
+        else:
+            print(self.name, "has not passed")
 
 
-s1 = Student("Asha", 75)
-s2 = Student("Ravi", 32)
+n = int(input("How many students? "))
 
-s1.show()
-s2.show()
-
-Student.change_college("University of Mumbai")
-s1.show()
-s2.show()
-
-print(Student.is_valid_marks(75))
-print(Student.is_valid_marks(150))
+for i in range(n):
+    name = input("Enter name: ")
+    marks = int(input("Enter marks: "))
+    s = Student(name, marks)
+    s.show_result()
