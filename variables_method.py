@@ -1,19 +1,21 @@
 class Student:
-    def __init__(self, name, marks):
+    college = ""
+    count = 0
+
+    def __init__(self, name):
         self.name = name
-        self.marks = marks
+        Student.count = Student.count + 1
 
-    def show_result(self):
-        if self.marks >= 40:
-            print(self.name, "has passed")
-        else:
-            print(self.name, "has not passed")
+    def show(self):
+        print(self.name, "studies at", Student.college)
 
 
+Student.college = input("Enter college name: ")
 n = int(input("How many students? "))
 
 for i in range(n):
     name = input("Enter name: ")
-    marks = int(input("Enter marks: "))
-    s = Student(name, marks)
-    s.show_result()
+    s = Student(name)
+    s.show()
+
+print("Total students:", Student.count)
